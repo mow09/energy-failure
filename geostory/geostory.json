@@ -225,7 +225,7 @@
             {
               "id": "events_desc",
               "type": "text",
-              "html": "<h2>Historische Großstörungen</h2><table border='1' cellpadding='5' style='border-collapse:collapse;width:100%'><thead><tr><th>Datum</th><th>Ereignis</th><th>Betroffene Region</th><th>Dauer</th></tr></thead><tbody><tr><td>2006-11-04</td><td>UCTE-Kaskadenausfall</td><td>Europa (West)</td><td>~2 Stunden</td></tr><tr><td>2003-09-28</td><td>Italienischer Stromausfall</td><td>Italien, Teile CH/FR</td><td>~18 Stunden</td></tr><tr><td>2003-08-14</td><td>Northeast Blackout</td><td>USA/Kanada</td><td>4 Tage</td></tr><tr><td>2019-01-10</td><td>Rumänisches Netzereignis</td><td>Rumänien, Südosteuropa</td><td>Minuten</td></tr><tr><td>2025-04-28</td><td>Iberischer Blackout</td><td>Spanien, Portugal</td><td>~10 Stunden</td></tr></tbody></table><p><em>Datenquelle: ENTSO-E System Operations Reports, Wikipedia</em></p>"
+              "html": "<h2>Historische Großstörungen</h2><table border='1' cellpadding='5' style='border-collapse:collapse;width:100%'><thead><tr><th>Datum</th><th>Ereignis</th><th>Betroffene Region</th><th>Dauer</th></tr></thead><tbody><tr><td>2006-11-04</td><td>UCTE-Kaskadenausfall</td><td>Europa (West)</td><td>~2 Stunden</td></tr><tr><td>2003-09-28</td><td>Italienischer Stromausfall</td><td>Italien, Teile CH/FR</td><td>~18 Stunden</td></tr><tr><td>2019-01-10</td><td>Rumänisches Netzereignis</td><td>Rumänien, Südosteuropa</td><td>Minuten</td></tr><tr><td>2025-04-28</td><td>Iberischer Blackout</td><td>Spanien, Portugal</td><td>~10 Stunden</td></tr></tbody></table><p><em>Datenquelle: ENTSO-E System Operations Reports, Wikipedia</em></p>"
             }
           ]
         },

@@ -92,22 +92,6 @@
           [20.3, 48.3], [20.3, 43.6]
         ]]
       }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "event_id": "northeast_2003",
-        "date": "2003-08-14",
-        "name_de": "Northeast Blackout (USA/Kanada)",
-        "name_en": "Northeast Blackout (USA/Canada)",
-        "countries": "US, CA",
-        "duration_h": 96,
-        "cause_de": "Kein europäisches Ereignis — zum Vergleich aufgeführt. Ursache: Softwarefehler bei FirstEnergy (Ohio) + Leitungsüberlastung",
-        "cause_en": "Non-European event — listed for comparison. Caused by software bug at FirstEnergy (Ohio) + line overloads",
-        "households_affected": 55000000,
-        "source": "US-Canada Power System Outage Task Force Report 2004"
-      },
-      "geometry": null
     }
   ]
 }

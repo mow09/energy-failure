@@ -1,18 +1,47 @@
-# energy-failure — SAIDI Europe Data Pipeline
+# saidi-europe — SAIDI Europe Data Pipeline
 
-Data pipeline for a **MapStore2 GeoStory** (geOrchestra) on European electricity outage statistics (SAIDI).
+Data pipeline and GeoStory for comparing **electricity grid reliability across Europe** using the SAIDI index.
+
+## What is SAIDI — and what data is this?
+
+**SAIDI** (System Average Interruption Duration Index) = the average number of minutes per year a typical electricity customer is without power.
+
+> It is **one number per country per year** — not a list of incidents.
+> Example: Germany 2018 = 13.9 min/year. Romania 2018 = 224 min/year.
+
+Source: **CEER Benchmarking Report** (Council of European Energy Regulators).  
+Data coverage: **2018 only** — the latest year published in both the 6th (Feb 2020) and 7th (Apr 2024) editions.  
+Next update expected: **~2028** (8th CEER report, based on ~4-year publication cadence).
+
+## What the GeoStory shows
+
+| Layer | Data | What you see |
+|---|---|---|
+| SAIDI choropleth | `saidi_europe_2018.geojson` | Colour-coded map: how reliable is each country's grid (2018) |
+| Historical events | `blackout_events.geojson` | Approximate affected areas of 4 major European blackouts (2003–2025) |
+
+The historical events are **not from CEER** — they are manually curated from UCTE/ENTSO-E investigation reports and serve as narrative context in the story.
+
+---
 
 ## What is in this repo
+
+### SAIDI statistics — from CEER reports
 
 | | File | Description |
 |---|---|---|
 | **How it was made** | [`docs/etl.md`](docs/etl.md) | Full data lineage: sources, extraction logic, decisions, country table, how to update |
-| **Source data (6th report)** | [`data/raw/ceer/saidi_ceer6.csv`](data/raw/ceer/saidi_ceer6.csv) | 28 countries — manually transcribed from CEER 6th report (Feb 2020) |
-| **Source data (7th report)** | [`data/raw/ceer/saidi_ceer7.csv`](data/raw/ceer/saidi_ceer7.csv) | 28 countries — auto-extracted from CEER 7th report PDF (Apr 2024) |
-| **Result** | [`data/processed/saidi_europe_2018.geojson`](data/processed/saidi_europe_2018.geojson) | 37 countries, 31 with SAIDI data — ready to load in GeoServer |
-| **Result** | [`data/processed/blackout_events.geojson`](data/processed/blackout_events.geojson) | 5 historical blackout events with approximate affected-area polygons |
+| **Source: 6th report** | [`data/raw/ceer/saidi_ceer6.csv`](data/raw/ceer/saidi_ceer6.csv) | 28 countries, manually transcribed from CEER 6th report (Feb 2020), data year 2018 |
+| **Source: 7th report** | [`data/raw/ceer/saidi_ceer7.csv`](data/raw/ceer/saidi_ceer7.csv) | 28 countries, auto-extracted from CEER 7th report PDF (Apr 2024), data year 2018 |
+| **Result** | [`data/processed/saidi_europe_2018.geojson`](data/processed/saidi_europe_2018.geojson) | 37 countries, 31 with SAIDI values — GeoServer choropleth layer |
 
-All result and source data files are committed to this repository. The PDF (33 MB) is gitignored but reproducible via `make fetch-ceer`.
+### Historical blackout events — manually curated
+
+| | File | Description |
+|---|---|---|
+| **Result** | [`data/processed/blackout_events.geojson`](data/processed/blackout_events.geojson) | 4 major European blackouts: Italy 2003, UCTE cascade 2006, Romania 2019, Iberia 2025 |
+
+All data files are committed to this repository. The CEER PDF (33 MB) is gitignored but reproducible via `make fetch-ceer`.
 
 ---
 
@@ -43,7 +72,7 @@ most recent SAIDI year. The 7th report title says "2022" but that is the *editio
 ## Repository layout
 
 ```
-energy-failure/
+saidi-europe/
 ├── README.md                        # this file
 ├── Makefile                         # pipeline automation — see below
 ├── requirements.txt                 # Python deps: pdfplumber, requests
