@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "Manually curated approximate affected areas for major European blackout events. Polygons are illustrative (country-level granularity), not exact engineering boundaries. Sources: UCTE Investigation Report 2007, ENTSO-E, Wikipedia.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "event_id": "iberia_2025",
+        "date": "2025-04-28",
+        "name_de": "Iberischer Blackout",
+        "name_en": "Iberian Blackout",
+        "countries": "ES, PT",
+        "duration_h": 10,
+        "cause_de": "Kaskadierender Netzausfall, Ursache noch untersucht",
+        "cause_en": "Cascading grid failure, cause under investigation",
+        "households_affected": 55000000,
+        "source": "Wikipedia / news reports"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-9.3, 35.9], [-5.6, 35.9], [-2.0, 36.7], [0.3, 37.6],
+          [3.3, 40.5], [3.3, 42.5], [1.8, 43.4], [-0.3, 43.5],
+          [-2.0, 43.8], [-4.3, 43.9], [-7.0, 43.8], [-8.7, 42.0],
+          [-9.3, 39.5], [-9.3, 36.9], [-9.3, 35.9]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "event_id": "ucte_2006",
+        "date": "2006-11-04",
+        "name_de": "UCTE-Kaskadenausfall",
+        "name_en": "UCTE Cascade Failure",
+        "countries": "DE, FR, ES, PT, IT, BE, NL, LU, CH, AT",
+        "duration_h": 2,
+        "cause_de": "Überlastung einer Hochspannungsleitung beim Überqueren der Ems (D) trennte den westeuropäischen Verbund",
+        "cause_en": "Overloaded 380 kV line crossing the Ems river (Germany) split the western European grid into three zones",
+        "households_affected": 15000000,
+        "source": "UCTE Investigation Report, Final Report 2007 — https://www.entsoe.eu/fileadmin/user_upload/tx_solr/UCTE_Investigation_Report.pdf"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-9.3, 35.9], [4.3, 35.9], [4.3, 43.8], [8.2, 44.2],
+          [15.0, 46.8], [15.0, 48.5], [12.5, 50.5], [7.5, 51.0],
+          [7.5, 53.5], [-9.3, 53.5], [-9.3, 35.9]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "event_id": "italy_2003",
+        "date": "2003-09-28",
+        "name_de": "Italienischer Stromausfall",
+        "name_en": "Italy Blackout",
+        "countries": "IT, CH (partial)",
+        "duration_h": 18,
+        "cause_de": "Überlastung von Übertragungsleitungen nach Waldbrandschäden an der Leitung San Bernardino (CH)",
+        "cause_en": "Overload on interconnection lines following flashover at San Bernardino (CH) 380 kV line",
+        "households_affected": 57000000,
+        "source": "UCTE Investigation Report 2004"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [6.6, 36.6], [18.5, 36.6], [18.5, 45.5],
+          [14.0, 46.5], [10.5, 47.8], [6.6, 46.5], [6.6, 36.6]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "event_id": "romania_2019",
+        "date": "2019-01-10",
+        "name_de": "Rumänisches Netzereignis",
+        "name_en": "Romanian Grid Event",
+        "countries": "RO",
+        "duration_h": 0.1,
+        "cause_de": "Plötzlicher Ausfall mehrerer Kraftwerksblöcke, kurzzeitiger Frequenzeinbruch im europäischen Verbundnetz",
+        "cause_en": "Simultaneous trip of multiple generation units, causing a momentary frequency deviation across the synchronous area",
+        "households_affected": null,
+        "source": "ENTSO-E Incident Report"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [20.3, 43.6], [30.0, 43.6], [30.0, 48.3],
+          [20.3, 48.3], [20.3, 43.6]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "event_id": "northeast_2003",
+        "date": "2003-08-14",
+        "name_de": "Northeast Blackout (USA/Kanada)",
+        "name_en": "Northeast Blackout (USA/Canada)",
+        "countries": "US, CA",
+        "duration_h": 96,
+        "cause_de": "Kein europäisches Ereignis — zum Vergleich aufgeführt. Ursache: Softwarefehler bei FirstEnergy (Ohio) + Leitungsüberlastung",
+        "cause_en": "Non-European event — listed for comparison. Caused by software bug at FirstEnergy (Ohio) + line overloads",
+        "households_affected": 55000000,
+        "source": "US-Canada Power System Outage Task Force Report 2004"
+      },
+      "geometry": null
+    }
+  ]
+}

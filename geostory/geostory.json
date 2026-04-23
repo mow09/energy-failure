@@ -249,13 +249,13 @@
                     "visibility": true
                   },
                   {
-                    "id": "entso_outages",
+                    "id": "blackout_events",
                     "type": "wms",
                     "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
-                    "name": "energy:entso_outages",
-                    "title": "ENTSO-E Ausfälle",
+                    "name": "energy:blackout_events",
+                    "title": "Historische Großstörungen",
                     "visibility": true,
-                    "opacity": 0.9,
+                    "opacity": 0.7,
                     "format": "image/png"
                   }
                 ]

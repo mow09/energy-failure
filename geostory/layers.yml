@@ -131,9 +131,45 @@ layers:
       url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
       layer: energy:osm_substations_de
 
+  - id: blackout_events
+    name: energy:blackout_events
+    title: "Major European Blackout Events"
+    abstract: >
+      Manually curated approximate affected areas for 4 major European blackout
+      events (2003 Italy, 2006 UCTE cascade, 2019 Romania, 2025 Iberia).
+      Polygons are illustrative (country-level granularity), not exact boundaries.
+      The 2003 Northeast USA/Canada event is included as a null-geometry reference feature.
+    source_file: data/processed/blackout_events.geojson
+    status: ready
+    geometry_type: Polygon
+    srs: EPSG:4326
+    style: blackout_areas
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:blackout_events
+    attributes:
+      - name: event_id
+        type: String
+      - name: date
+        type: String
+        description: ISO 8601 date
+      - name: name_de
+        type: String
+      - name: countries
+        type: String
+        description: Comma-separated NUTS/ISO codes of affected countries
+      - name: duration_h
+        type: Double
+        description: Approximate outage duration in hours
+      - name: cause_de
+        type: String
+      - name: households_affected
+        type: Integer
+
   - id: entso_outages
     name: energy:entso_outages
     title: "ENTSO-E Outage Events"
+    status: "data not yet fetched — needs free ENTSO-E API key"
     abstract: >
       Generation and transmission unavailability events from the ENTSO-E
       Transparency Platform, localized to bidding zone centroids.

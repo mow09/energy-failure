@@ -10,8 +10,9 @@ Data pipeline for a **MapStore2 GeoStory** (geOrchestra) on European electricity
 | **Source data (6th report)** | [`data/raw/ceer/saidi_ceer6.csv`](data/raw/ceer/saidi_ceer6.csv) | 28 countries — manually transcribed from CEER 6th report (Feb 2020) |
 | **Source data (7th report)** | [`data/raw/ceer/saidi_ceer7.csv`](data/raw/ceer/saidi_ceer7.csv) | 28 countries — auto-extracted from CEER 7th report PDF (Apr 2024) |
 | **Result** | [`data/processed/saidi_europe_2018.geojson`](data/processed/saidi_europe_2018.geojson) | 37 countries, 31 with SAIDI data — ready to load in GeoServer |
+| **Result** | [`data/processed/blackout_events.geojson`](data/processed/blackout_events.geojson) | 5 historical blackout events with approximate affected-area polygons |
 
-All three data files are committed to this repository. The PDF (33 MB) is gitignored but reproducible via `make fetch-ceer`.
+All result and source data files are committed to this repository. The PDF (33 MB) is gitignored but reproducible via `make fetch-ceer`.
 
 ---
 
