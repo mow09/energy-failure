@@ -1,0 +1,164 @@
+# layers.yml — Layer definitions for geOrchestra / GeoServer
+# Replace GEORCHESTRA_URL with your instance URL (e.g. https://geo.example.org)
+# Workspace: energy (create once in GeoServer admin)
+
+georchestra:
+  base_url: "https://GEORCHESTRA_URL/geoserver"
+  workspace: energy
+
+layers:
+
+  - id: saidi_europe_2018
+    name: energy:saidi_europe_2018
+    title: "SAIDI per Country (Europe, 2018)"
+    abstract: >
+      System Average Interruption Duration Index (minutes/year, excl. exceptional events)
+      per European country. Data year: 2018. Sources: CEER 7th Benchmarking Report
+      (Apr 2024, primary) + CEER 6th Benchmarking Report (Feb 2020, fallback for BE/BG/EE/FI/NO/SK/NL).
+      Geometry: Eurostat GISCO NUTS-0 2021.
+    source_file: data/processed/saidi_europe_2018.geojson
+    geometry_type: MultiPolygon
+    srs: EPSG:4326
+    style: saidi_choropleth
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:saidi_europe_2018
+    wfs:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wfs"
+      type_name: energy:saidi_europe_2018
+    attributes:
+      - name: cntr_code
+        type: String
+        description: NUTS CNTR_CODE (2-letter, note Greece = EL not GR)
+      - name: cntr_name
+        type: String
+        description: Latin country name from NUTS dataset
+      - name: nuts_id
+        type: String
+      - name: saidi_without_ee
+        type: Double
+        description: SAIDI excl. exceptional events (min/customer/year); null if no data
+      - name: saidi_source
+        type: String
+        description: Citation — which CEER report this value came from
+      - name: data_year
+        type: Integer
+        description: Statistics reference year (2018)
+      - name: has_data
+        type: Boolean
+        description: False for countries not covered by CEER (AL, IS, LI, MK, MT, TR)
+
+  - id: nuts1_de_saidi
+    name: energy:nuts1_de_saidi
+    title: "SAIDI per Bundesland (Germany)"
+    abstract: >
+      German outage statistics per federal state (Bundesland) from the
+      Bundesnetzagentur Monitoringbericht. Joined to NUTS-1 boundaries.
+    source_file: data/processed/nuts1_de_saidi.geojson
+    geometry_type: MultiPolygon
+    srs: EPSG:4326
+    style: saidi_choropleth_de
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:nuts1_de_saidi
+
+  - id: eu_power_plants
+    name: energy:eu_power_plants
+    title: "Power Plants — Europe"
+    abstract: >
+      Power plant locations and installed capacity from the WRI Global Power Plant
+      Database (GPPD v1.3). Filtered to European countries.
+    source_file: data/processed/power_plants_europe.geojson
+    geometry_type: Point
+    srs: EPSG:4326
+    style: power_plants_by_fuel
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:eu_power_plants
+    wfs:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wfs"
+      type_name: energy:eu_power_plants
+    attributes:
+      - name: name
+        type: String
+      - name: country
+        type: String
+      - name: fuel
+        type: String
+        description: Primary fuel (Coal, Gas, Nuclear, Wind, Solar, Hydro ...)
+      - name: capacity_mw
+        type: Double
+      - name: year
+        type: String
+
+  - id: de_power_plants
+    name: energy:de_power_plants
+    title: "Power Plants — Germany"
+    abstract: >
+      Power plant locations in Germany from WRI GPPD.
+    source_file: data/processed/power_plants_germany.geojson
+    geometry_type: Point
+    srs: EPSG:4326
+    style: power_plants_by_fuel
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:de_power_plants
+
+  - id: osm_powerlines_de
+    name: energy:osm_powerlines_de
+    title: "High-Voltage Power Lines — Germany (OSM)"
+    abstract: >
+      Transmission lines ≥ 110 kV from OpenStreetMap, via Overpass API.
+      License: ODbL (OpenStreetMap contributors).
+    source_file: data/processed/osm_powerlines_germany.geojson
+    geometry_type: LineString
+    srs: EPSG:4326
+    style: powerlines_hv
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:osm_powerlines_de
+
+  - id: osm_substations_de
+    name: energy:osm_substations_de
+    title: "Substations — Germany (OSM)"
+    abstract: >
+      Electrical substations / Umspannwerke from OpenStreetMap.
+    source_file: data/processed/osm_substations_germany.geojson
+    geometry_type: Point
+    srs: EPSG:4326
+    style: substations
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:osm_substations_de
+
+  - id: entso_outages
+    name: energy:entso_outages
+    title: "ENTSO-E Outage Events"
+    abstract: >
+      Generation and transmission unavailability events from the ENTSO-E
+      Transparency Platform, localized to bidding zone centroids.
+    source_file: data/processed/entso_outages_2023.geojson
+    geometry_type: Point
+    srs: EPSG:4326
+    style: outage_events
+    wms:
+      url: "https://GEORCHESTRA_URL/geoserver/energy/wms"
+      layer: energy:entso_outages
+
+# External WMS layers (no download needed — add directly in MapStore)
+external_wms:
+
+  - id: jrc_energy_atlas
+    title: "JRC Energy Atlas (EU)"
+    url: "https://setis.ec.europa.eu/ENERGYATLAS/services/ows"
+    service: WMS
+    version: "1.3.0"
+    available_layers:
+      - SolarEnergy
+      - WindEnergy
+      - HydroEnergy
+
+  - id: entso_map
+    title: "ENTSO-E Grid Map"
+    url: "https://transparency.entsoe.eu/"
+    note: "No public WMS; use ENTSO-E interactive map as reference only."

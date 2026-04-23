@@ -1,0 +1,37 @@
+# Source      : 7th CEER-ECRB Benchmarking Report on Quality of Electricity and Gas Supply
+# Published   : April 2024
+# Data year   : 2018
+# Table       : TABLE A 3 — Unplanned interruptions excl. exceptional events, SAIDI (min/customer/year)
+# PDF URL     : https://www.ceer.eu/wp-content/uploads/2024/04/7th-Benchmarking-Report-2022.pdf
+# Extracted   : 2026-04-23
+# License     : Open (CEER public report)
+#
+cntr_code,country_name,saidi_without_ee
+AT,Austria,25.21
+BA,Bosnia and Herzegovina,293.82
+HR,Croatia,100.46
+CY,Cyprus,36.0
+CZ,Czech Republic,77.67
+DK,Denmark,17.3
+FR,France,50.78
+DE,Germany,13.91
+UK,Great Britain,39.64
+EL,Greece,118.77
+HU,Hungary,60.07
+IE,Ireland,97.43
+IT,Italy,50.3
+XK,Kosovo,3939.6
+LV,Latvia,102.0
+LT,Lithuania,42.12
+LU,Luxembourg,23.8
+MD,Moldova,217.0
+ME,Montenegro,1646.75
+PL,Poland,138.67
+PT,Portugal,80.98
+RO,Romania,224.14
+RS,Serbia,357.77
+SI,Slovenia,53.24
+ES,Spain,59.4
+SE,Sweden,126.5
+CH,Switzerland,14.0
+UA,Ukraine,692.87

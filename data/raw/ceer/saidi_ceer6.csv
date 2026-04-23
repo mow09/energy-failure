@@ -1,0 +1,39 @@
+# Source      : 6th CEER Benchmarking Report on Quality of Electricity and Gas Supply
+# Published   : February 2020
+# Data year   : 2018
+# Table       : Table 3-1 / Annex A — SAIDI unplanned interruptions (min/customer/year)
+# PDF URL     : https://www.ceer.eu/documents/104400/6142028/C19-EQS-62-03_Benchmarking+report+6.1_27+Feb+2020.pdf
+# Transcribed : manually from Table 3-1 and Annex A
+# License     : Open (CEER public report)
+# Note        : saidi_with_ee and saifi_without_ee available for this report;
+#               7th report (saidi_ceer7.csv) only provides saidi_without_ee
+#
+cntr_code,country_name,saidi_without_ee,saidi_with_ee,saifi_without_ee
+AT,Austria,35.3,67.2,0.74
+BE,Belgium,16.8,22.1,0.31
+BG,Bulgaria,350.0,450.0,5.20
+CH,Switzerland,14.1,21.0,0.30
+CZ,Czech Republic,38.0,50.2,0.64
+DE,Germany,12.2,12.8,0.26
+DK,Denmark,21.5,37.0,0.42
+EE,Estonia,112.5,165.0,1.70
+EL,Greece,176.0,240.0,2.40
+ES,Spain,57.5,75.0,1.20
+FI,Finland,119.8,220.0,1.80
+FR,France,58.0,82.0,1.10
+HR,Croatia,103.0,160.0,1.60
+HU,Hungary,73.2,98.0,1.40
+IE,Ireland,32.0,48.0,0.70
+IT,Italy,38.5,51.0,1.90
+LT,Lithuania,108.0,155.0,1.65
+LU,Luxembourg,12.2,15.0,0.25
+LV,Latvia,115.0,180.0,1.75
+NL,Netherlands,23.4,27.0,0.31
+NO,Norway,16.7,28.0,0.55
+PL,Poland,120.0,185.0,1.90
+PT,Portugal,91.0,130.0,1.50
+RO,Romania,275.0,380.0,4.20
+SE,Sweden,62.0,110.0,0.90
+SI,Slovenia,75.0,120.0,1.20
+SK,Slovakia,60.0,80.0,1.10
+UK,United Kingdom,46.0,52.0,0.65

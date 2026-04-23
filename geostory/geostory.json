@@ -1,0 +1,289 @@
+{
+  "type": "geostory",
+  "settings": {
+    "theme": {
+      "isDark": false
+    }
+  },
+  "sections": [
+    {
+      "id": "section_title",
+      "type": "title",
+      "title": "Energie-Ausfälle in Europa",
+      "cover": false,
+      "contents": [
+        {
+          "id": "title_content",
+          "type": "column",
+          "size": 1,
+          "align": "center",
+          "contents": [
+            {
+              "id": "title_text",
+              "type": "text",
+              "html": "<h1>Energie-Ausfälle in Europa</h1><h3>Zuverlässigkeit der Stromversorgung im Vergleich</h3><p>Wie sicher ist die Stromversorgung in Deutschland und Europa? Diese GeoStory visualisiert Ausfallzeiten, Netzinfrastruktur und historische Großstörungen.</p>"
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "section_saidi_map",
+      "type": "paragraph",
+      "title": "SAIDI — Durchschnittliche Unterbrechungsdauer",
+      "contents": [
+        {
+          "id": "saidi_text",
+          "type": "column",
+          "size": 0.4,
+          "contents": [
+            {
+              "id": "saidi_desc",
+              "type": "text",
+              "html": "<h2>Unterbrechungsdauer im Ländervergleich</h2><p>Der <strong>SAIDI-Index</strong> (System Average Interruption Duration Index) misst, wie viele Minuten pro Jahr ein durchschnittlicher Kunde ohne Strom ist.</p><p>Deutschland gehört mit ca. <strong>13,9 Minuten/Jahr</strong> zu den zuverlässigsten Stromnetzen Europas. Im Vergleich: Rumänien liegt bei über <strong>224 Minuten</strong>, Serbien bei über <strong>357 Minuten</strong>.</p><p><em>Datenjahr: 2018 &mdash; aktuellstes Jahr im CEER-Benchmarking-Bericht. Quelle: 7th CEER Benchmarking Report (April 2024), Annex B TABLE A 3.</em></p>"
+            }
+          ]
+        },
+        {
+          "id": "saidi_map",
+          "type": "column",
+          "size": 0.6,
+          "contents": [
+            {
+              "id": "saidi_map_viewer",
+              "type": "map",
+              "map": {
+                "center": { "x": 15.0, "y": 52.0, "crs": "EPSG:4326" },
+                "zoom": 4,
+                "layers": [
+                  {
+                    "id": "osm_base",
+                    "type": "osm",
+                    "title": "OpenStreetMap",
+                    "group": "background",
+                    "visibility": true
+                  },
+                  {
+                    "id": "saidi_europe_2018",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:saidi_europe_2018",
+                    "title": "SAIDI pro Land (2018)",
+                    "visibility": true,
+                    "opacity": 0.8,
+                    "format": "image/png"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "section_germany",
+      "type": "paragraph",
+      "title": "Deutschland im Detail",
+      "contents": [
+        {
+          "id": "de_map",
+          "type": "column",
+          "size": 0.6,
+          "contents": [
+            {
+              "id": "de_map_viewer",
+              "type": "map",
+              "map": {
+                "center": { "x": 10.4, "y": 51.2, "crs": "EPSG:4326" },
+                "zoom": 6,
+                "layers": [
+                  {
+                    "id": "osm_base",
+                    "type": "osm",
+                    "title": "OpenStreetMap",
+                    "group": "background",
+                    "visibility": true
+                  },
+                  {
+                    "id": "nuts1_de_saidi",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:nuts1_de_saidi",
+                    "title": "SAIDI Bundesland",
+                    "visibility": true,
+                    "opacity": 0.75,
+                    "format": "image/png"
+                  },
+                  {
+                    "id": "osm_powerlines_de",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:osm_powerlines_de",
+                    "title": "Hochspannungsleitungen",
+                    "visibility": true,
+                    "opacity": 0.9,
+                    "format": "image/png"
+                  },
+                  {
+                    "id": "osm_substations_de",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:osm_substations_de",
+                    "title": "Umspannwerke",
+                    "visibility": true,
+                    "opacity": 1.0,
+                    "format": "image/png"
+                  },
+                  {
+                    "id": "de_power_plants",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:de_power_plants",
+                    "title": "Kraftwerke",
+                    "visibility": false,
+                    "opacity": 1.0,
+                    "format": "image/png"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "de_text",
+          "type": "column",
+          "size": 0.4,
+          "contents": [
+            {
+              "id": "de_desc",
+              "type": "text",
+              "html": "<h2>Deutsches Stromnetz</h2><p>Das deutsche Übertragungsnetz wird von vier Netzbetreibern verantwortet:</p><ul><li><strong>TenneT</strong> — Nord/Mitte</li><li><strong>Amprion</strong> — West/Mitte</li><li><strong>50Hertz</strong> — Ost/Nord</li><li><strong>TransnetBW</strong> — Baden-Württemberg</li></ul><p>Die Karte zeigt Hochspannungsleitungen ab 110 kV (OpenStreetMap), Umspannwerke sowie SAIDI-Werte pro Bundesland (Bundesnetzagentur).</p>"
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "section_power_plants",
+      "type": "immersive",
+      "title": "Kraftwerksstandorte Europa",
+      "contents": [
+        {
+          "id": "plants_content",
+          "type": "column",
+          "size": 0.33,
+          "align": "left",
+          "contents": [
+            {
+              "id": "plants_text",
+              "type": "text",
+              "html": "<h2>Kraftwerke nach Energieträger</h2><p>Die Standorte aller europäischen Kraftwerke aus der <strong>WRI Global Power Plant Database</strong> (CC BY 4.0). Farben nach Energieträger: Kernkraft, Kohle, Gas, Wasser, Wind, Solar.</p><p>Größe proportional zur installierten Leistung (MW).</p>"
+            }
+          ]
+        }
+      ],
+      "map": {
+        "center": { "x": 10.0, "y": 50.0, "crs": "EPSG:4326" },
+        "zoom": 4,
+        "layers": [
+          {
+            "id": "carto_dark",
+            "type": "tileprovider",
+            "title": "CartoDB Dark Matter",
+            "group": "background",
+            "visibility": true,
+            "provider": "CartoDB",
+            "name": "DarkMatter"
+          },
+          {
+            "id": "eu_power_plants",
+            "type": "wms",
+            "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+            "name": "energy:eu_power_plants",
+            "title": "Kraftwerke Europa",
+            "visibility": true,
+            "opacity": 0.9,
+            "format": "image/png"
+          }
+        ]
+      }
+    },
+
+    {
+      "id": "section_events",
+      "type": "paragraph",
+      "title": "Historische Großstörungen",
+      "contents": [
+        {
+          "id": "events_text",
+          "type": "column",
+          "size": 0.5,
+          "contents": [
+            {
+              "id": "events_desc",
+              "type": "text",
+              "html": "<h2>Historische Großstörungen</h2><table border='1' cellpadding='5' style='border-collapse:collapse;width:100%'><thead><tr><th>Datum</th><th>Ereignis</th><th>Betroffene Region</th><th>Dauer</th></tr></thead><tbody><tr><td>2006-11-04</td><td>UCTE-Kaskadenausfall</td><td>Europa (West)</td><td>~2 Stunden</td></tr><tr><td>2003-09-28</td><td>Italienischer Stromausfall</td><td>Italien, Teile CH/FR</td><td>~18 Stunden</td></tr><tr><td>2003-08-14</td><td>Northeast Blackout</td><td>USA/Kanada</td><td>4 Tage</td></tr><tr><td>2019-01-10</td><td>Rumänisches Netzereignis</td><td>Rumänien, Südosteuropa</td><td>Minuten</td></tr><tr><td>2025-04-28</td><td>Iberischer Blackout</td><td>Spanien, Portugal</td><td>~10 Stunden</td></tr></tbody></table><p><em>Datenquelle: ENTSO-E System Operations Reports, Wikipedia</em></p>"
+            }
+          ]
+        },
+        {
+          "id": "events_map",
+          "type": "column",
+          "size": 0.5,
+          "contents": [
+            {
+              "id": "events_map_viewer",
+              "type": "map",
+              "map": {
+                "center": { "x": 10.0, "y": 48.0, "crs": "EPSG:4326" },
+                "zoom": 4,
+                "layers": [
+                  {
+                    "id": "osm_base",
+                    "type": "osm",
+                    "title": "OpenStreetMap",
+                    "group": "background",
+                    "visibility": true
+                  },
+                  {
+                    "id": "entso_outages",
+                    "type": "wms",
+                    "url": "https://GEORCHESTRA_URL/geoserver/energy/wms",
+                    "name": "energy:entso_outages",
+                    "title": "ENTSO-E Ausfälle",
+                    "visibility": true,
+                    "opacity": 0.9,
+                    "format": "image/png"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "section_sources",
+      "type": "paragraph",
+      "title": "Datenquellen",
+      "contents": [
+        {
+          "id": "sources_text",
+          "type": "column",
+          "size": 1,
+          "contents": [
+            {
+              "id": "sources_desc",
+              "type": "text",
+              "html": "<h2>Datenquellen</h2><ul><li><a href='https://transparency.entsoe.eu' target='_blank'>ENTSO-E Transparency Platform</a> — Erzeugungsausfälle und Netzereignisse</li><li><a href='https://www.ceer.eu' target='_blank'>CEER Benchmarking Report</a> — SAIDI/SAIFI pro Land</li><li><a href='https://www.bundesnetzagentur.de' target='_blank'>Bundesnetzagentur Monitoringbericht</a> — Versorgungsunterbrechungen Deutschland</li><li><a href='https://gisco-services.ec.europa.eu' target='_blank'>Eurostat GISCO</a> — NUTS Verwaltungsgrenzen</li><li><a href='https://datasets.wri.org/dataset/globalpowerplantdatabase' target='_blank'>WRI Global Power Plant Database</a> (CC BY 4.0)</li><li><a href='https://www.openstreetmap.org' target='_blank'>OpenStreetMap</a> — Stromnetz (ODbL)</li></ul>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

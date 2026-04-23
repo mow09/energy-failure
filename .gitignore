@@ -1,0 +1,23 @@
+# Raw source downloads (large binaries — PDFs, full GeoJSON boundaries)
+data/raw/
+!data/raw/.gitkeep
+# Extracted CSVs are small and committed — they ARE the source data in the repo
+# Note: parent directory must also be un-ignored for nested exceptions to work
+!data/raw/ceer/
+!data/raw/ceer/*.csv
+
+# Processed GeoJSON/GPKG if too large — keep small ones
+data/processed/*.pkl
+
+# Generated deployment file (produced by: make deploy GEORCHESTRA_URL=...)
+geostory/geostory_deploy.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
